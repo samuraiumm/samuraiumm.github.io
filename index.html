@@ -203,6 +203,8 @@ section { padding:5rem 2rem; max-width:900px; margin:0 auto; }
   .skills-grid { grid-template-columns:1fr; }
   .skill-card { padding:1.25rem; }
 }
+.skill-wide { grid-column:1/-1; }
+.skill-wide .tech-logo-grid { grid-template-columns:repeat(auto-fill,minmax(88px,98px)); }
 .skill-card::before {
   content:''; position:absolute; inset:0;
   background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,0.1) 0%,transparent 60%);
@@ -635,9 +637,9 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
 
   <div class="about-stats">
     <div class="stat-item reveal"><div class="stat-num" data-to="1.5" data-dec="1" data-suf="+ yrs">1.5+ yrs</div><div class="stat-label">Building production web apps</div></div>
-    <div class="stat-item reveal reveal-delay-1"><div class="stat-num" data-to="500" data-suf="+">500+</div><div class="stat-label">WordPress posts migrated to a Laravel CMS</div></div>
-    <div class="stat-item reveal reveal-delay-2"><div class="stat-num" data-to="120">120</div><div class="stat-label">UAT tasks passed on-site with client staff</div></div>
-    <div class="stat-item reveal reveal-delay-3"><div class="stat-num" data-to="110">110</div><div class="stat-label">Playwright tests and Selenium checks, all passing</div></div>
+    <div class="stat-item reveal reveal-delay-1"><div class="stat-num" data-to="5">5</div><div class="stat-label">Websites live or deployed, including Hijrah27</div></div>
+    <div class="stat-item reveal reveal-delay-2"><div class="stat-num" data-to="3">3</div><div class="stat-label">Face-to-face UAT sessions run with clients</div></div>
+    <div class="stat-item reveal reveal-delay-3"><div class="stat-num" data-to="3">3</div><div class="stat-label">Websites with user manuals written in English and Malay</div></div>
   </div>
 </section>
 
@@ -656,7 +658,6 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" width="28" height="28"><span>JavaScript</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" width="28" height="28"><span>TypeScript</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/python/3776AB" alt="" width="28" height="28"><span>Python</span></div>
-        <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/dart/0175C2" alt="" width="28" height="28"><span>Dart</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="" width="28" height="28"><span>HTML5</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/css/1572B6" alt="" width="28" height="28"><span>CSS3</span></div>
       </div>
@@ -664,16 +665,12 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
 
     <div class="skill-card">
       <div class="skill-icon blue"><i class="ti ti-server" aria-hidden="true"></i></div>
-      <div class="skill-name">Backend &amp; Automation</div>
+      <div class="skill-name">Backend</div>
       <div class="tech-logo-grid">
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/laravel/FF2D20" alt="" width="28" height="28"><span>Laravel</span></div>
         <div class="tech-logo-item ti-fallback blue"><i class="ti ti-api" aria-hidden="true"></i><span>REST APIs</span></div>
         <div class="tech-logo-item ti-fallback blue"><i class="ti ti-list-check" aria-hidden="true"></i><span>Queues &amp; Jobs</span></div>
-        <div class="tech-logo-item ti-fallback blue"><i class="ti ti-clock" aria-hidden="true"></i><span>Scheduler</span></div>
         <div class="tech-logo-item ti-fallback blue"><i class="ti ti-webhook" aria-hidden="true"></i><span>Webhooks</span></div>
-        <div class="tech-logo-item ti-fallback blue"><i class="ti ti-test-pipe" aria-hidden="true"></i><span>Pest / PHPUnit</span></div>
-        <div class="tech-logo-item ti-fallback blue"><i class="ti ti-checks" aria-hidden="true"></i><span>Playwright</span></div>
-        <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/selenium/43B02A" alt="" width="28" height="28"><span>Selenium</span></div>
       </div>
     </div>
 
@@ -685,27 +682,32 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/inertia/A97BF0" alt="" width="28" height="28"><span>Inertia.js</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="" width="28" height="28"><span>Tailwind</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/vite/8B8DFF" alt="" width="28" height="28"><span>Vite</span></div>
-        <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/chartdotjs/FF6384" alt="" width="28" height="28"><span>Chart.js</span></div>
-        <div class="tech-logo-item ti-fallback purple"><i class="ti ti-chart-line" aria-hidden="true"></i><span>Recharts</span></div>
         <div class="tech-logo-item ti-fallback purple"><i class="ti ti-robot" aria-hidden="true"></i><span>LLM APIs</span></div>
         <div class="tech-logo-item ti-fallback purple"><i class="ti ti-sparkles" aria-hidden="true"></i><span>AI coding tools</span></div>
       </div>
     </div>
 
     <div class="skill-card">
+      <div class="skill-icon pink"><i class="ti ti-test-pipe" aria-hidden="true"></i></div>
+      <div class="skill-name">Testing</div>
+      <div class="tech-logo-grid">
+        <div class="tech-logo-item ti-fallback blue"><i class="ti ti-test-pipe" aria-hidden="true"></i><span>Pest / PHPUnit</span></div>
+        <div class="tech-logo-item ti-fallback blue"><i class="ti ti-checks" aria-hidden="true"></i><span>Playwright</span></div>
+        <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/selenium/43B02A" alt="" width="28" height="28"><span>Selenium</span></div>
+      </div>
+    </div>
+
+    <div class="skill-card skill-wide">
       <div class="skill-icon green"><i class="ti ti-cloud" aria-hidden="true"></i></div>
-      <div class="skill-name">Data, Cloud &amp; DevOps</div>
+      <div class="skill-name">Data &amp; DevOps</div>
       <div class="tech-logo-grid">
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/mysql/4F8FBF" alt="" width="28" height="28"><span>MySQL</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" width="28" height="28"><span>PostgreSQL</span></div>
-        <div class="tech-logo-item ti-fallback green"><i class="ti ti-database" aria-hidden="true"></i><span>Oracle SQL</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" width="28" height="28"><span>Docker</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/git/F05032" alt="" width="28" height="28"><span>Git</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="" width="28" height="28"><span>GitHub Actions</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/linux/FCC624" alt="" width="28" height="28"><span>Linux</span></div>
         <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="" width="28" height="28"><span>Cloudflare</span></div>
-        <div class="tech-logo-item"><img src="https://cdn.simpleicons.org/vercel/E2E8F0" alt="" width="28" height="28"><span>Vercel</span></div>
-        <div class="tech-logo-item ti-fallback green"><i class="ti ti-brand-aws" aria-hidden="true"></i><span>AWS</span></div>
       </div>
     </div>
 
@@ -985,6 +987,48 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
         </ul>
         <div class="project-footer">
           <span class="project-note"><i class="ti ti-building" aria-hidden="true"></i> Company project · currently in staging</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-media">
+        <img src="assets/shot-mhit-dashboard.webp" alt="MHIT dashboard with programme progress and record counts" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-mhit-board.webp" alt="MHIT Kanban board of project records grouped by status" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-mhit-timeline.webp" alt="MHIT timeline view of task records" class="project-img" data-view="2" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-mhit-builder.webp" alt="MHIT record type builder defining fields without code" class="project-img" data-view="3" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-mhit-roles.webp" alt="MHIT roles page with per-role permissions" class="project-img" data-view="4" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-staging">In development</span>
+        <div class="project-switch" role="group" aria-label="Screenshot view">
+          <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Dashboard</button>
+          <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">Board</button>
+          <button type="button" class="project-switch-btn" data-view="2" aria-pressed="false">Timeline</button>
+          <button type="button" class="project-switch-btn" data-view="3" aria-pressed="false">Builder</button>
+          <button type="button" class="project-switch-btn" data-view="4" aria-pressed="false">Roles</button>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Platform project</div>
+        <h3 class="project-title">MHIT, a multi-tenant workspace and programme tracking platform</h3>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel 12</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Inertia.js</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">Pest</span>
+        </div>
+        <p class="project-desc">Multi-tenant platform where each organization tracks its programmes in its own workspace, with record types, fields and roles it configures itself.</p>
+        <ul class="project-bullets">
+          <li>Organizations define their own record types, fields and roles without code</li>
+          <li>Tenant isolation and record-level permissions enforced at the query layer</li>
+          <li>Approval workflows, audit logs, notifications, CSV/Excel import and export</li>
+          <li>Dashboards, report builder, Kanban, timeline and calendar views</li>
+        </ul>
+        <div class="project-footer">
+          <span class="project-note"><i class="ti ti-tools" aria-hidden="true"></i> Work in progress · not yet live · screenshots show dummy data</span>
         </div>
       </div>
     </article>

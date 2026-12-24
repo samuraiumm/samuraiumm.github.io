@@ -78,13 +78,6 @@ body { background:#0a0a0f; color:#e2e8f0; font-family:-apple-system,BlinkMacSyst
     radial-gradient(ellipse 400px 300px at 80% 30%,rgba(56,189,248,0.08) 0%,transparent 60%);
   pointer-events:none;
 }
-.hero-grid {
-  position:absolute; inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
-  background-size:60px 60px; pointer-events:none;
-}
 .orb { position:absolute; border-radius:50%; pointer-events:none; filter:blur(60px); }
 .orb1 { width:300px; height:300px; background:rgba(139,92,246,0.08); top:20%; left:5%; animation:float1 8s ease-in-out infinite; }
 .orb2 { width:200px; height:200px; background:rgba(56,189,248,0.06); top:60%; right:10%; animation:float2 10s ease-in-out infinite; }
@@ -572,7 +565,6 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
 <main id="main">
 <section class="hero" id="home">
   <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
   <div class="orb orb1"></div>
   <div class="orb orb2"></div>
   <div class="orb orb3"></div>

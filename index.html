@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Muhammad Helmi — Full-Stack Developer</title>
 <meta name="description" content="Muhammad Helmi bin Osman — Full-Stack Developer at Laman Teknologi Sdn Bhd. Laravel, React, TypeScript, and cloud infrastructure. Based in Selangor, Malaysia.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.55.0/dist/tabler-icons.min.css">
@@ -116,11 +116,6 @@ body { background:#0a0a0f; color:#e2e8f0; font-family:-apple-system,BlinkMacSyst
 }
 .btn-ghost:hover { border-color:rgba(255,255,255,0.3); color:#e2e8f0; transform:translateY(-2px); }
 
-.hero-stats {
-  display:flex; gap:2rem; margin-top:3rem; padding-top:2rem;
-  border-top:0.5px solid rgba(255,255,255,0.06); flex-wrap:wrap;
-  opacity:0; animation:fadeUp 0.7s 1.2s ease forwards;
-}
 .stat-num {
   font-size:28px; font-weight:700; line-height:1;
   background:linear-gradient(135deg,#a78bfa,#38bdf8);
@@ -213,34 +208,56 @@ section { padding:5rem 2rem; max-width:900px; margin:0 auto; }
 .exp-tag { font-size:10px; padding:2px 8px; background:rgba(139,92,246,0.08); border:0.5px solid rgba(139,92,246,0.2); border-radius:4px; color:#a78bfa; }
 
 /* PROJECTS */
-.projects-grid { display:grid; gap:1rem; }
+.projects-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
 .project-card {
   background:#0d0d14; border:0.5px solid rgba(255,255,255,0.06);
-  border-radius:16px; padding:1.75rem;
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,320px); gap:1.5rem; align-items:center;
-  cursor:pointer; position:relative; overflow:hidden;
-  transition:border-color 0.3s,background 0.3s,transform 0.3s,box-shadow 0.3s;
+  border-radius:16px; overflow:hidden; position:relative;
+  display:flex; flex-direction:column;
+  transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;
 }
-.project-card::before {
-  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
-  background:linear-gradient(180deg,#7c3aed,#2563eb);
-  transform:scaleY(0); transform-origin:top;
-  transition:transform 0.3s cubic-bezier(0.22,1,0.36,1);
-  border-radius:3px 0 0 3px;
-}
-.project-card:hover { border-color:rgba(139,92,246,0.3); background:#0f0f1a; transform:translateX(4px); box-shadow:-4px 0 24px rgba(124,58,237,0.1); }
-.project-card:hover::before { transform:scaleY(1); }
-.project-badge { font-size:10px; padding:3px 10px; border-radius:100px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; }
-.badge-live { background:rgba(52,211,153,0.1); color:#34d399; border:0.5px solid rgba(52,211,153,0.2); }
-.project-title { font-size:17px; font-weight:600; color:#f1f5f9; margin-bottom:0.4rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.project-desc { font-size:13px; color:#8b9ab1; line-height:1.6; margin-bottom:1rem; }
-.project-stack { display:flex; gap:6px; flex-wrap:wrap; }
-.stack-tag { font-size:11px; padding:3px 10px; background:rgba(139,92,246,0.08); border:0.5px solid rgba(139,92,246,0.2); border-radius:4px; color:#a78bfa; }
-.project-media { min-width:0; }
-.project-media img { display:block; width:100%; height:auto; transition:transform 0.4s cubic-bezier(0.22,1,0.36,1); }
-.project-card:hover .project-media img { transform:scale(1.03); }
-.project-arrow { margin-left:auto; font-size:20px; color:#7f8fa6; transition:color 0.2s,transform 0.3s; }
-.project-card:hover .project-arrow { color:#a78bfa; transform:translate(4px,-4px); }
+.project-card:hover { border-color:rgba(139,92,246,0.3); transform:translateY(-4px); box-shadow:0 12px 32px rgba(124,58,237,0.12); }
+.project-card:last-child:nth-child(odd) { grid-column:1 / -1; }
+.project-media { position:relative; aspect-ratio:2.1/1; overflow:hidden; background:#0a0a12; min-width:0; }
+.project-card:last-child:nth-child(odd) .project-media { aspect-ratio:3.2/1; }
+.project-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top left; opacity:0; transition:opacity 0.35s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+.project-img.active { opacity:1; }
+.project-img.contain { object-fit:contain; object-position:center; background:#0a0a12; }
+.project-card:hover .project-img.active { transform:scale(1.02); }
+.project-zoom { position:absolute; inset:0; z-index:1; width:100%; height:100%; border:0; background:transparent; cursor:zoom-in; padding:0; }
+.project-zoom:focus-visible { outline:2px solid #a78bfa; outline-offset:-3px; }
+.project-badge { pointer-events:none; z-index:2; }
+.project-switch { z-index:2; }
+.lightbox { position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; flex-direction:column; gap:1rem;
+  padding:4.5rem 1.25rem 2rem; background:rgba(5,6,12,0.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); cursor:zoom-out; }
+.lightbox.open { display:flex; animation:lbIn 0.25s ease; }
+@keyframes lbIn { from { opacity:0; } to { opacity:1; } }
+.lightbox img { max-width:min(1250px,100%); max-height:calc(100vh - 11rem); width:auto; height:auto; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6); cursor:default; background:#fff; }
+.lightbox-caption { font-size:13px; font-weight:500; color:#e2e8f0; padding:8px 18px; border-radius:100px; background:rgba(255,255,255,0.06); border:0.5px solid rgba(255,255,255,0.12); text-align:center; }
+.lightbox-close { position:absolute; top:1rem; right:1rem; width:44px; height:44px; border-radius:50%; border:0.5px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#fff; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+.lightbox-close:hover { background:rgba(255,255,255,0.18); }
+body.lb-open { overflow:hidden; }
+.project-switch { position:absolute; left:12px; bottom:12px; display:flex; gap:2px; padding:3px; border-radius:100px; background:rgba(10,12,24,0.8); border:0.5px solid rgba(255,255,255,0.12); backdrop-filter:blur(6px); }
+.project-switch-btn { font:inherit; font-size:11.5px; font-weight:600; padding:5px 12px; border:none; border-radius:100px; background:transparent; color:#94a3b8; cursor:pointer; transition:all 0.2s; }
+.project-switch-btn:hover { color:#e2e8f0; }
+.project-switch-btn.active { background:#2563eb; color:#fff; }
+.project-badge { position:absolute; top:12px; right:12px; font-size:11px; padding:4px 12px; border-radius:100px; font-weight:600; backdrop-filter:blur(6px); }
+.badge-staging { background:rgba(60,40,6,0.78); color:#fbbf24; border:0.5px solid rgba(251,191,36,0.4); }
+.badge-live { background:rgba(6,40,30,0.75); color:#34d399; border:0.5px solid rgba(52,211,153,0.35); }
+.project-body { padding:1.25rem 1.4rem 1.4rem; display:flex; flex-direction:column; flex:1; min-width:0; }
+.project-client { font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#60a5fa; margin-bottom:0.35rem; }
+.project-title { font-size:17px; font-weight:600; color:#f1f5f9; margin-bottom:0.75rem; line-height:1.35; }
+.project-stack { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:0.9rem; }
+.stack-tag { font-size:11px; padding:3px 10px; background:rgba(139,92,246,0.08); border:0.5px solid rgba(139,92,246,0.2); border-radius:100px; color:#a78bfa; }
+.project-desc { font-size:13px; color:#a3b0c4; line-height:1.6; margin-bottom:0.75rem; }
+.project-bullets { list-style:disc; padding-left:1.1rem; margin-bottom:1rem; }
+.project-bullets li { font-size:12.5px; color:#8b9ab1; line-height:1.55; padding:0.15rem 0; }
+.project-bullets li::marker { color:#7c3aed; }
+.project-bullets strong { color:#cbd5e1; font-weight:600; }
+.project-footer { margin-top:auto; padding-top:1rem; border-top:0.5px solid rgba(255,255,255,0.06); }
+.project-btn { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#a78bfa; text-decoration:none; padding:8px 18px; border:0.5px solid rgba(139,92,246,0.35); border-radius:100px; background:rgba(139,92,246,0.08); transition:all 0.25s; }
+.project-btn:hover { background:rgba(139,92,246,0.18); border-color:rgba(139,92,246,0.6); color:#c4b5fd; }
+.project-note { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:#8b9ab1; padding:8px 0; }
+.project-note i { color:#60a5fa; }
 
 /* SCROLL REVEAL */
 .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s cubic-bezier(0.22,1,0.36,1); }
@@ -340,37 +357,44 @@ section { padding:5rem 2rem; max-width:900px; margin:0 auto; }
   background:rgba(52,211,153,0.1); color:#34d399; border-color:rgba(52,211,153,0.25);
 }
 
-.nav-burger {
-  display:none; background:none; border:0.5px solid rgba(255,255,255,0.15);
-  border-radius:6px; color:#94a3b8; padding:6px 10px; cursor:pointer; font-size:18px;
-  line-height:1; transition:color 0.2s, border-color 0.2s;
-}
-.nav-burger:hover { color:#e2e8f0; border-color:rgba(255,255,255,0.3); }
-.mobile-menu {
-  display:none; flex-direction:column;
-  position:fixed; top:var(--nav-h,57px); left:0; right:0; z-index:99;
-  background:rgba(10,10,15,0.97); backdrop-filter:blur(12px);
-  border-bottom:0.5px solid rgba(255,255,255,0.08);
-  padding:1rem 1.5rem 1.5rem;
-}
-.mobile-menu a {
-  font-size:16px; color:#94a3b8; text-decoration:none;
-  padding:0.75rem 0; border-bottom:0.5px solid rgba(255,255,255,0.05);
-  transition:color 0.2s;
-}
-.mobile-menu a:last-child { border-bottom:none; }
-.mobile-menu a:hover { color:#e2e8f0; }
-.mobile-menu.open { display:flex; }
-@media (max-width:768px) {
-  .nav-burger { display:block; }
-}
+.nav-logo { text-decoration:none; }
+.about-text { font-size:15px; color:#8b9ab1; line-height:1.8; max-width:680px; margin-bottom:1rem; }
+.about-stats { display:flex; gap:2.5rem; flex-wrap:wrap; margin-top:2rem; padding-top:2rem; border-top:0.5px solid rgba(255,255,255,0.06); }
+.about-stats .stat-item { max-width:180px; }
+
+/* MOBILE APP-STYLE TAB BAR */
+.tabbar { display:none; }
 footer { padding:2rem; text-align:center; font-size:12px; color:#7f8fa6; border-top:0.5px solid rgba(255,255,255,0.04); }
 
 @media (max-width:768px) {
   .nav-links { display:none; }
+  .nav { padding:0.8rem 1.25rem; justify-content:center; }
+  body { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-top:56px; }
+  .about-stats { gap:1.5rem; }
+  .about-stats .stat-item { max-width:none; flex:1 1 40%; }
+  .tabbar {
+    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:100;
+    background:rgba(12,12,20,0.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-top:0.5px solid rgba(255,255,255,0.1);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar a {
+    flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding:6px 0 4px; border-radius:12px; text-decoration:none;
+    color:#7f8fa6; font-size:10px; font-weight:500; position:relative;
+    transition:color 0.2s, background 0.2s; -webkit-tap-highlight-color:transparent;
+  }
+  .tabbar a i { font-size:21px; line-height:1; transition:transform 0.2s; }
+  .tabbar a:active { background:rgba(255,255,255,0.05); }
+  .tabbar a.active { color:#a78bfa; }
+  .tabbar a.active i { transform:translateY(-1px); }
+  .tabbar a.active::before {
+    content:''; position:absolute; top:-6px; left:30%; right:30%; height:2px; border-radius:0 0 3px 3px;
+    background:linear-gradient(90deg,#7c3aed,#38bdf8);
+  }
   .hero { padding:5rem 1.25rem 3rem; }
   section { padding:3rem 1.25rem; }
-  .hero-stats { gap:1.5rem; }
   .contact-card { padding:1.75rem 1.25rem; }
   .hero h1 { letter-spacing:-1px; }
   .hero-sub { font-size:16px; }
@@ -383,9 +407,8 @@ footer { padding:2rem; text-align:center; font-size:12px; color:#7f8fa6; border-
   .exp-role { font-size:15px; }
 
   /* Project cards */
-  .project-card { grid-template-columns:1fr; }
-  .project-arrow { display:none; }
-  .project-media { order:-1; }
+  .projects-grid { grid-template-columns:1fr; }
+  .project-card:last-child:nth-child(odd) .project-media { aspect-ratio:2.1/1; }
   .project-title { font-size:15px; }
   .project-desc { font-size:12px; }
 
@@ -408,7 +431,6 @@ footer { padding:2rem; text-align:center; font-size:12px; color:#7f8fa6; border-
 .skip-link { position:absolute; left:-9999px; top:0; z-index:200; }
 .skip-link:focus { left:1rem; top:1rem; background:#7c3aed; color:#fff; padding:8px 14px; border-radius:6px; font-size:14px; text-decoration:none; }
 a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offset:3px; border-radius:6px; }
-.project-card:focus-visible { outline-offset:2px; border-radius:16px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
   *, *::before, *::after {
@@ -423,31 +445,20 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="nav" id="site-nav" aria-label="Primary">
-  <div class="nav-logo">Portfolio</div>
+  <a class="nav-logo" href="#home">Portfolio</a>
   <ul class="nav-links" id="nav-links">
-    <li><a href="#about" onclick="closeMenu()">About</a></li>
-    <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
-    <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
-    <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
-    <li><a href="#certifications" onclick="closeMenu()">Certs</a></li>
-    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-burger" id="nav-burger" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-    <i class="ti ti-menu-2"></i>
-  </button>
 </nav>
 
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#about" onclick="closeMenu()">About</a>
-  <a href="#skills" onclick="closeMenu()">Skills</a>
-  <a href="#experience" onclick="closeMenu()">Experience</a>
-  <a href="#projects" onclick="closeMenu()">Projects</a>
-  <a href="#certifications" onclick="closeMenu()">Certs</a>
-  <a href="#contact" onclick="closeMenu()">Contact</a>
-</div>
-
 <main id="main">
-<section class="hero" id="about">
+<section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="orb orb1"></div>
@@ -472,19 +483,26 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
         Get in touch
       </a>
     </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num" data-start="2025-06" data-suffix="yrs">1.5yrs</div>
-        <div class="stat-label">At current role</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-count="3">3</div>
-        <div class="stat-label">Live production systems</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-count="6">6</div>
-        <div class="stat-label">User roles architected</div>
-      </div>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-title reveal reveal-delay-1">From requirements to production, and support after.</h2>
+  <p class="about-text reveal reveal-delay-2">I'm an IT Executive at Laman Teknologi, building and supporting production web applications with Laravel, React and MySQL for the Malaysian Takaful Association and a state water utility. I work with clients from requirements through UAT and deployment, and I stay on to support what I ship.</p>
+  <p class="about-text reveal reveal-delay-2">When something breaks, I trace it to the root cause. I write end-to-end tests with Playwright and Selenium, build REST APIs with authentication and role-based access, and have integrated an AI chatbot through an LLM API. I document as I go, with user guides and technical notes, and I work comfortably in both English and Bahasa Malaysia.</p>
+  <div class="about-stats reveal reveal-delay-3">
+    <div class="stat-item">
+      <div class="stat-num">1.5+ yrs</div>
+      <div class="stat-label">Building production web apps</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">WordPress posts migrated to a Laravel CMS</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">120</div>
+      <div class="stat-label">UAT tasks passed on-site with client staff</div>
     </div>
   </div>
 </section>
@@ -581,13 +599,17 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
         </div>
       </div>
       <ul class="exp-bullets">
-        <li>Co-developed production web applications (Laravel 12, React/TypeScript, Inertia.js) for MTA and a state water utility, customising features to each client's requirements, such as MYR/USD multi-currency ticketing, approval workflows, and admin modules</li>
-        <li>Delivered the ticketing platform: <strong>97 registrations and RM 9,959+ processed across 10 events</strong>, with QR-code tickets, QR check-in, promo codes, and PDF invoices through Chip payment integration</li>
-        <li>Debugged and fixed production defects through log analysis, including a payment webhook bug (<strong>0 registrations stuck</strong> at "Awaiting Payment") and a promo-code race condition</li>
-        <li>Deployed and maintained systems remotely on cPanel, Linux VPS, and Docker with GitHub Actions CI/CD, resolving SSL, SMTP, and Cloudflare issues</li>
-        <li>Raised mobile PageSpeed from ~37 to ~69 (<strong>+86%</strong>) and reached an average Google position of <strong>8.8</strong> (7.3% CTR) through code-splitting, lazy loading, and Search Console fixes</li>
-        <li>Prepared UAT documentation, a Change Request Review, and a Malay user guide with annotated screenshots, working directly with client staff in English and Bahasa Malaysia</li>
-        <li>Used AI coding assistants (Claude, DeepSeek via OpenCode) to speed up development, and reviewed and tested the generated code, backed by <strong>550+ automated tests</strong> on a personal project</li>
+        <li>Responsible for support of the production websites I built: investigated issues reported by clients and users, performed root cause analysis, applied corrective fixes, and resolved many in production</li>
+        <li>Built and integrated an AI chatbot into a company system through an LLM API, answering from client-supplied data, and documented the integration (Mar 2026)</li>
+        <li>Developed and maintained production web applications and dashboards for the Malaysian Takaful Association (MTA) and a state water utility, turning client needs into system improvements, from requirements and UAT to deployment and support</li>
+        <li>Events platform (co-developed): registration and ticketing with Chip payments, promo codes, QR check-in, PDF invoices, and scheduled cancellation of stale registrations; fixed a promo-code race condition and a payment webhook bug</li>
+        <li>Raised mobile PageSpeed from ~37 to ~69 (<strong>+86%</strong>) and tracked the events site in Google Search Console: <strong>average position 8.8</strong> and 7.3% CTR over 3 months</li>
+        <li>Migrated a <strong>500+ post</strong> WordPress site to a Laravel CMS; built role-based dashboards and an audit analytics dashboard with real-time notifications (Laravel Reverb) for PMO Hijrah27</li>
+        <li>Built background processing for PMO Hijrah27: <strong>23 queued notification classes</strong> with retry and backoff for email rate limits, plus scheduled digest emails and cleanup tasks</li>
+        <li>Water utility portal: built an admin CMS and an analytics dashboard (visits, devices, trends) fed by a nightly job, with Excel/PDF exports, Telegram alerts, a Docker setup, and a Malay user guide</li>
+        <li>Wrote end-to-end tests for the water utility portal in Playwright (<strong>58 tests</strong>) and Selenium WebDriver (<strong>52 checks</strong>) to validate the site after changes, all passing on desktop and mobile</li>
+        <li>Wrote test scenarios and ran on-site UAT for the water utility portal with client staff: <strong>120 tasks</strong> across public and admin sites, all passing, results reported by section and device, and fixed the issues raised</li>
+        <li>Secured applications with Laravel Sanctum, Google OAuth 2.0, reCAPTCHA v3, and role-based access; deployed on Cloudflare and Linux servers</li>
       </ul>
       <div class="exp-stack">
         <span class="exp-tag">Laravel 12</span>
@@ -596,37 +618,11 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
         <span class="exp-tag">Inertia.js</span>
         <span class="exp-tag">MySQL</span>
         <span class="exp-tag">Tailwind CSS</span>
-        <span class="exp-tag">cPanel</span>
         <span class="exp-tag">Docker</span>
         <span class="exp-tag">GitHub Actions</span>
+        <span class="exp-tag">Playwright</span>
+        <span class="exp-tag">Selenium</span>
         <span class="exp-tag">Cloudflare</span>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-dot"></div>
-      <div class="exp-header">
-        <div class="exp-role">IT Intern</div>
-        <div class="exp-company">
-          <i class="ti ti-building" aria-hidden="true"></i>
-          Laman Teknologi Sdn Bhd
-        </div>
-        <div class="exp-meta">
-          <span>Mar 2025 – Jun 2025</span>
-          <span>Internship · 4 months</span>
-          <span>Seri Kembangan, Selangor</span>
-        </div>
-      </div>
-      <ul class="exp-bullets">
-        <li>Began building client-facing web systems during a web development internship</li>
-        <li>Gained hands-on exposure to Laravel and full-stack development workflows</li>
-        <li>Transitioned directly into a full-time role upon completion</li>
-      </ul>
-      <div class="exp-stack">
-        <span class="exp-tag">Laravel</span>
-        <span class="exp-tag">PHP</span>
-        <span class="exp-tag">MySQL</span>
-        <span class="exp-tag">Tailwind CSS</span>
       </div>
     </div>
 
@@ -636,56 +632,163 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
 <section id="projects">
   <p class="section-label reveal">Work</p>
   <h2 class="section-title reveal reveal-delay-1">Selected projects</h2>
-  <p class="section-desc reveal reveal-delay-2">Enterprise platforms built and shipped in production.</p>
+  <p class="section-desc reveal reveal-delay-2">Client platforms in production, plus personal projects.</p>
   <div class="projects-grid">
 
-    <a class="project-card reveal" href="https://events-v2.takaful4all.org/" target="_blank" rel="noopener" style="text-decoration:none;">
-      <div>
-        <div class="project-title">
-          Takaful4All Events Platform
-          <span class="project-badge badge-live">Live</span>
-          <i class="ti ti-arrow-up-right project-arrow" aria-hidden="true"></i>
+    <article class="project-card reveal">
+      <div class="project-media">
+        <img src="assets/shot-events-public.webp" alt="Takaful4All events platform home page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-events-event.webp" alt="Takaful4All event page with countdown, venue, pricing and registration" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-events-login.webp" alt="Takaful4All sign-in dialog with email, password and Google sign-in" class="project-img contain" data-view="2" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-events-ticket.webp" alt="Takaful4All e-ticket with QR code for event check-in" class="project-img contain" data-view="3" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-events-admin.webp" alt="Takaful4All events admin dashboard" class="project-img" data-view="4" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-live">Live Website</span>
+        <div class="project-switch" role="group" aria-label="Screenshot view">
+          <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Public</button>
+          <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">Event</button>
+          <button type="button" class="project-switch-btn" data-view="2" aria-pressed="false">Login</button>
+          <button type="button" class="project-switch-btn" data-view="3" aria-pressed="false">Ticket</button>
+          <button type="button" class="project-switch-btn" data-view="4" aria-pressed="false">Admin</button>
         </div>
-        <div class="project-desc">Full-featured event registration platform for Malaysian Takaful Association — QR check-in, email broadcasts, promo codes, affiliate system, PDF ticket generation, and PageSpeed-optimised to 69+ on mobile.</div>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Malaysian Takaful Association (MTA)</div>
+        <h3 class="project-title">Takaful4All – Events &amp; Ticketing Platform</h3>
         <div class="project-stack">
           <span class="stack-tag">Laravel 12</span>
           <span class="stack-tag">React</span>
           <span class="stack-tag">TypeScript</span>
           <span class="stack-tag">Inertia.js</span>
-          <span class="stack-tag">MailerSend</span>
-          <span class="stack-tag">Cloudflare</span>
+          <span class="stack-tag">Tailwind CSS</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">Chip</span>
+        </div>
+        <p class="project-desc">Events and ticketing platform for the Malaysian Takaful Association: a public site to browse events and register, an admin portal for organisers, and a QR check-in screen for venue staff.</p>
+        <ul class="project-bullets">
+          <li>Ticket types, add-on products, promo codes, and corporate bulk discounts, priced in MYR and USD with per-currency revenue reporting</li>
+          <li>Chip payments with webhook confirmation, automatic invoices, and a scheduled job that cancels stale unpaid registrations</li>
+          <li>Database row locking to prevent overselling tickets and promo-code over-use; fixed a payment webhook bug</li>
+          <li>Queued PDF tickets with QR codes, and QR check-in that blocks double scans and cancelled registrations</li>
+        </ul>
+        <div class="project-footer">
+          <a class="project-btn" href="https://events-v2.takaful4all.org/" target="_blank" rel="noopener">Visit Website <i class="ti ti-external-link" aria-hidden="true"></i></a>
         </div>
       </div>
-      <div class="project-media"><img src="assets/project-takaful4all-events.webp" alt="Takaful4All events platform home page shown on a laptop and a phone" width="800" height="466" loading="lazy" decoding="async"></div>
-    </a>
+    </article>
 
-    <a class="project-card reveal reveal-delay-1" href="https://hijrah27.takaful4all.org/login" target="_blank" rel="noopener" style="text-decoration:none;">
-      <div>
-        <div class="project-title">
-          PMO Hijrah27 Initiative Tracker
-          <span class="project-badge badge-live">Live</span>
-          <i class="ti ti-arrow-up-right project-arrow" aria-hidden="true"></i>
-        </div>
-        <div class="project-desc">Multi-role initiative management system for MTA — 6-level RBAC, real-time notifications via WebSockets, multi-level approval workflows, interactive dashboards, and auto-generated PDF reports.</div>
+    <article class="project-card reveal reveal-delay-1">
+      <div class="project-media">
+        <img src="assets/shot-hijrah27-dashboard.webp" alt="Hijrah27 PMO dashboard showing missions, initiatives, and program health" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-live">Internal System · Live</span>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Malaysian Takaful Association (MTA)</div>
+        <h3 class="project-title">Hijrah27 – PMO Initiative Tracker</h3>
         <div class="project-stack">
-          <span class="stack-tag">Laravel</span>
+          <span class="stack-tag">Laravel 12</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Inertia.js</span>
           <span class="stack-tag">Spatie Permission</span>
           <span class="stack-tag">Laravel Reverb</span>
           <span class="stack-tag">Chart.js</span>
           <span class="stack-tag">DomPDF</span>
         </div>
-      </div>
-      <div class="project-media"><img src="assets/project-hijrah27.webp" alt="PMO Hijrah27 sign-in screen shown on a laptop and a phone" width="800" height="466" loading="lazy" decoding="async"></div>
-    </a>
-
-    <a class="project-card reveal reveal-delay-2" href="https://chatbot.lamanteknologi.com.my/" target="_blank" rel="noopener" style="text-decoration:none;">
-      <div>
-        <div class="project-title">
-          AI Chatbot Platform
-          <span class="project-badge badge-live">Live</span>
-          <i class="ti ti-arrow-up-right project-arrow" aria-hidden="true"></i>
+        <p class="project-desc">Project management office system for running a multi-year strategic plan, from missions and objectives down to initiatives and action plans, with approvals and reporting.</p>
+        <ul class="project-bullets">
+          <li>Six user roles (Super Admin to Working Group Member) with Spatie Permission, policies, and login rate limiting</li>
+          <li>Approval workflows for initiatives and edits, including amendment requests</li>
+          <li><strong>23 queued notification types</strong> with retry and backoff for email rate limits, live in-app alerts via Laravel Reverb, and daily and weekly digest emails</li>
+          <li>Dashboards and monthly, initiative, and action-plan reports exported to Excel, CSV, and PDF</li>
+          <li>Audit trail, recycle bin with auto-purge, backup management, and admin-configurable SMTP</li>
+        </ul>
+        <div class="project-footer">
+          <span class="project-note"><i class="ti ti-lock" aria-hidden="true"></i> MTA Internal System (Proprietary)</span>
         </div>
-        <div class="project-desc">Customer-facing chatbot for Laman Teknologi — Laravel backend, Vite asset pipeline, Cloudflare WAF integration, and production-hardened MySQL configuration on shared hosting.</div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-2">
+      <div class="project-media">
+        <img src="assets/shot-paip-public.webp" alt="PAIP corporate website home page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-paip-admin.webp" alt="PAIP admin portal dashboard" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-live">Client Demo</span>
+        <div class="project-switch" role="group" aria-label="Screenshot view">
+          <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Public</button>
+          <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">Admin</button>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Pengurusan Air Pahang Berhad (PAIP)</div>
+        <h3 class="project-title">PAIP – Corporate Website &amp; Admin Portal</h3>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Inertia.js</span>
+          <span class="stack-tag">Tailwind CSS</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">Playwright</span>
+        </div>
+        <p class="project-desc">Corporate website and content-management portal for a state water utility, in Bahasa Malaysia.</p>
+        <ul class="project-bullets">
+          <li>Admin CMS for water-disruption notices, announcements, news &amp; articles, activities, and documents</li>
+          <li>Analytics dashboard (visits, devices, trends) fed by a nightly job, with Excel/PDF exports and Telegram alerts</li>
+          <li><strong>58 Playwright tests and 52 Selenium checks</strong>, all passing on desktop and mobile</li>
+          <li>On-site UAT with client staff: <strong>120 tasks</strong> across public and admin sites, all passing; Malay user guide and Docker setup</li>
+        </ul>
+        <div class="project-footer">
+          <a class="project-btn" href="https://paip.lamanteknologi.com.my/" target="_blank" rel="noopener">Visit Website <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-0">
+      <div class="project-media">
+        <img src="assets/shot-portal-public.webp" alt="Takaful4All corporate portal home page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-portal-cms.webp" alt="Takaful4All CMS administration dashboard" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-live">Client Demo</span>
+        <div class="project-switch" role="group" aria-label="Screenshot view">
+          <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Public</button>
+          <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">CMS Admin</button>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Malaysian Takaful Association (MTA)</div>
+        <h3 class="project-title">Takaful4All – Corporate Portal &amp; CMS</h3>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel 12</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Inertia.js</span>
+          <span class="stack-tag">Tailwind CSS</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">Spatie Permission</span>
+        </div>
+        <p class="project-desc">Bilingual (English and Malay) public website and custom CMS for the Malaysian Takaful Association, migrated from WordPress so staff can manage content themselves.</p>
+        <ul class="project-bullets">
+          <li>Migrated a <strong>500+ post</strong> WordPress site to a Laravel CMS</li>
+          <li>Public site publishes news, FAQs, a glossary, statistics, annual reports, guidelines, a gallery, and VBIT and advisor information</li>
+          <li>Admin CMS for staff to update content, manage users and permissions, and handle enquiries</li>
+          <li>Audit logs and database backups</li>
+        </ul>
+        <div class="project-footer">
+          <a class="project-btn" href="https://takaful4all.v2.lamanteknologi.com.my/ms" target="_blank" rel="noopener">Visit Website <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-1">
+      <div class="project-media">
+        <img src="assets/shot-chatbot-public.webp" alt="Laman Chatbot landing page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-live">Live Website</span>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Laman Teknologi Sdn Bhd</div>
+        <h3 class="project-title">Laman Chatbot – AI Chatbot Platform</h3>
         <div class="project-stack">
           <span class="stack-tag">Laravel</span>
           <span class="stack-tag">Vite</span>
@@ -693,9 +796,55 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
           <span class="stack-tag">Cloudflare</span>
           <span class="stack-tag">MySQL</span>
         </div>
+        <p class="project-desc">Customer-facing AI chatbot platform where businesses can build and run their own chatbots.</p>
+        <ul class="project-bullets">
+          <li>Laravel backend with a Vite asset pipeline</li>
+          <li>Cloudflare WAF integration</li>
+          <li>Production-hardened MySQL configuration on shared hosting</li>
+        </ul>
+        <div class="project-footer">
+          <a class="project-btn" href="https://chatbot.lamanteknologi.com.my/" target="_blank" rel="noopener">Visit Website <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
       </div>
-      <div class="project-media"><img src="assets/project-ai-chatbot.webp" alt="Laman Chatbot landing page shown on a laptop and a phone" width="800" height="466" loading="lazy" decoding="async"></div>
-    </a>
+    </article>
+
+    <article class="project-card reveal reveal-delay-2">
+      <div class="project-media">
+        <img src="assets/shot-lamanreels-public.webp" alt="LamanReels landing page: one shoot, dozens of sales videos" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-lamanreels-admin.webp" alt="LamanReels super-admin overview dashboard" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-staging">Staging</span>
+        <div class="project-switch" role="group" aria-label="Screenshot view">
+          <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Public</button>
+          <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">Admin</button>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Personal Project</div>
+        <h3 class="project-title">LamanReels – AI Short-Video Platform</h3>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel 13</span>
+          <span class="stack-tag">React 19</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">Claude API</span>
+          <span class="stack-tag">Whisper</span>
+          <span class="stack-tag">ffmpeg</span>
+          <span class="stack-tag">Stripe</span>
+        </div>
+        <p class="project-desc">SaaS web app that turns a seller's raw phone clips into several ready-to-post vertical videos for TikTok and Reels, in Malay, English, and Manglish.</p>
+        <ul class="project-bullets">
+          <li>Queued media pipeline: resumable uploads, then background jobs that transcribe (Whisper), label clips (Claude), and render 1080×1920 videos with captions and music using ffmpeg</li>
+          <li>AI planner with safeguards: code rules check every plan's order, length, banned words, and repeated sentences before it is accepted</li>
+          <li>Credit billing with reserve, capture, release, and expiry; Stripe Checkout in test mode</li>
+          <li>Bilingual (Malay and English) interface, plus a super-admin area with an AI-spend cap and activity log</li>
+          <li><strong>552 automated tests</strong> (about 93% coverage), Docker Compose, and GitHub Actions CI</li>
+        </ul>
+        <div class="project-footer">
+          <span class="project-note"><i class="ti ti-flask" aria-hidden="true"></i> Personal project · currently in staging</span>
+        </div>
+      </div>
+    </article>
 
   </div>
 </section>
@@ -784,41 +933,27 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
   Designed &amp; built by Muhammad Helmi bin Osman &nbsp;·&nbsp; Selangor, Malaysia &nbsp;·&nbsp; © <span id="year">2026</span>
 </footer>
 
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="#home" data-tab="home"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></a>
+  <a href="#about" data-tab="about"><i class="ti ti-user" aria-hidden="true"></i><span>About</span></a>
+  <a href="#skills" data-tab="skills"><i class="ti ti-code" aria-hidden="true"></i><span>Skills</span></a>
+  <a href="#experience" data-tab="experience"><i class="ti ti-briefcase" aria-hidden="true"></i><span>Career</span></a>
+  <a href="#projects" data-tab="projects"><i class="ti ti-layout-grid" aria-hidden="true"></i><span>Projects</span></a>
+  <a href="#contact" data-tab="contact"><i class="ti ti-mail" aria-hidden="true"></i><span>Contact</span></a>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+  <img id="lightbox-img" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
 <script>
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Footer year */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-/* Hero stats — "years at current role" is computed from the start date */
-function monthsSince(ym) {
-  const [y, m] = ym.split('-').map(Number);
-  const now = new Date();
-  return (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
-}
-function runStat(el) {
-  const suffix = el.dataset.suffix ?? '';
-  let target, decimals = 0;
-  if (el.dataset.start) {
-    target = Math.round(monthsSince(el.dataset.start) / 12 * 10) / 10;
-    decimals = 1;
-  } else {
-    target = parseInt(el.dataset.count, 10);
-  }
-  const fmt = n => n.toFixed(decimals) + suffix;
-  if (reduceMotion) { el.textContent = fmt(target); return; }
-  let n = 0;
-  const step = target / 40;
-  const timer = setInterval(() => {
-    n = Math.min(n + step, target);
-    el.textContent = fmt(n);
-    if (n >= target) clearInterval(timer);
-  }, 40);
-}
-const statEls = document.querySelectorAll('.stat-num');
-if (!reduceMotion) statEls.forEach(el => { el.textContent = '0'; });
-setTimeout(() => statEls.forEach(runStat), reduceMotion ? 0 : 1200);
 
 /* Scroll reveal */
 const reveals = document.querySelectorAll('.reveal');
@@ -842,29 +977,51 @@ document.querySelectorAll('.skill-card').forEach(card => {
   });
 });
 
-/* Mobile menu */
-const menuEl = document.getElementById('mobile-menu');
-const burgerEl = document.getElementById('nav-burger');
-const navEl = document.getElementById('site-nav');
-function setMenu(open) {
-  menuEl.classList.toggle('open', open);
-  burgerEl.setAttribute('aria-expanded', String(open));
-  burgerEl.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  burgerEl.querySelector('i').className = open ? 'ti ti-x' : 'ti ti-menu-2';
+/* Bottom tab bar: highlight the section in view */
+const tabLinks = [...document.querySelectorAll('.tabbar a')];
+const tabFor = { certifications:'projects' };
+function setTab(id) {
+  const key = tabFor[id] || id;
+  tabLinks.forEach(a => {
+    const on = a.dataset.tab === key;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
 }
-function toggleMenu() { setMenu(!menuEl.classList.contains('open')); }
-function closeMenu() { setMenu(false); }
-function syncNavHeight() {
-  document.documentElement.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setTab(e.target.id); });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  document.querySelectorAll('main > section[id]').forEach(s => spy.observe(s));
 }
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && menuEl.classList.contains('open')) { closeMenu(); burgerEl.focus(); }
+tabLinks.forEach(a => a.addEventListener('click', () => setTab(a.dataset.tab)));
+setTab('home');
+</script>
+<script>
+document.querySelectorAll('.project-switch').forEach(function(sw){
+  var media=sw.closest('.project-media');
+  sw.addEventListener('click',function(e){
+    var b=e.target.closest('.project-switch-btn'); if(!b) return;
+    var v=b.getAttribute('data-view');
+    sw.querySelectorAll('.project-switch-btn').forEach(function(x){var on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on);});
+    media.querySelectorAll('.project-img').forEach(function(im){im.classList.toggle('active',im.getAttribute('data-view')===v);});
+  });
 });
-document.addEventListener('click', e => {
-  if (menuEl.classList.contains('open') && !menuEl.contains(e.target) && !burgerEl.contains(e.target)) closeMenu();
-});
-window.addEventListener('resize', () => { syncNavHeight(); if (window.innerWidth > 768) closeMenu(); });
-syncNavHeight();
+</script>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'),img=document.getElementById('lightbox-img'),cap=document.getElementById('lightbox-caption'),closeBtn=document.getElementById('lightbox-close'),last=null;
+  function open(btn){
+    var media=btn.closest('.project-media'),cur=media.querySelector('.project-img.active');
+    if(!cur) return;
+    img.src=cur.currentSrc||cur.src; img.alt=cur.alt; cap.textContent=cur.alt; last=btn;
+    lb.classList.add('open'); document.body.classList.add('lb-open'); closeBtn.focus();
+  }
+  function close(){ lb.classList.remove('open'); document.body.classList.remove('lb-open'); img.removeAttribute('src'); if(last) last.focus(); }
+  document.querySelectorAll('.project-zoom').forEach(function(b){ b.addEventListener('click',function(){ open(b); }); });
+  lb.addEventListener('click',function(e){ if(e.target!==img) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('open')) close(); });
+})();
 </script>
 </body>
 </html>

@@ -265,6 +265,11 @@ section { padding:5rem 2rem; max-width:900px; margin:0 auto; }
 .exp-bullets li:last-child { border-bottom:none; }
 .exp-bullets li::before { content:'→'; position:absolute; left:0; color:#7c3aed; font-size:11px; top:0.35rem; }
 
+.exp-summary { font-size:13.5px; color:#a3b1c6; line-height:1.7; margin:0.75rem 0 1rem; padding:0.85rem 1rem; background:rgba(139,92,246,0.06); border:0.5px solid rgba(139,92,246,0.18); border-radius:10px; }
+.exp-summary strong { color:#e2e8f0; font-weight:600; }
+.exp-group { margin-top:1.1rem; }
+.exp-group-title { font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#a78bfa; margin:0; }
+.exp-group .exp-bullets { margin:0.3rem 0 0; }
 .exp-stack { display:flex; flex-wrap:wrap; gap:6px; margin-top:0.75rem; }
 .exp-tag { font-size:10px; padding:2px 8px; background:rgba(139,92,246,0.08); border:0.5px solid rgba(139,92,246,0.2); border-radius:4px; color:#a78bfa; }
 
@@ -304,6 +309,15 @@ body.lb-open { overflow:hidden; }
 .project-badge { position:absolute; top:12px; right:12px; font-size:11px; padding:4px 12px; border-radius:100px; font-weight:600; backdrop-filter:blur(6px); }
 .badge-staging { background:rgba(60,40,6,0.78); color:#fbbf24; border:0.5px solid rgba(251,191,36,0.4); }
 .badge-live { background:rgba(6,40,30,0.75); color:#34d399; border:0.5px solid rgba(52,211,153,0.35); }
+.badge-demo { background:rgba(8,28,48,0.78); color:#38bdf8; border:0.5px solid rgba(56,189,248,0.4); }
+.project-legend { display:flex; gap:8px; flex-wrap:wrap; margin:-1.75rem 0 2rem; }
+.project-badge-inline { font-size:11px; padding:4px 12px; border-radius:100px; font-weight:600; }
+.projects-grid:not(.expanded) .project-extra { display:none; }
+.projects-more-wrap { display:flex; justify-content:center; margin-top:1.5rem; }
+.projects-more-btn { font:inherit; font-size:13px; font-weight:600; color:#a78bfa; padding:10px 22px; border:0.5px solid rgba(139,92,246,0.35); border-radius:100px; background:rgba(139,92,246,0.08); cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all 0.25s; }
+.projects-more-btn:hover { background:rgba(139,92,246,0.18); border-color:rgba(139,92,246,0.6); color:#c4b5fd; }
+.projects-more-btn i { transition:transform 0.25s; }
+.projects-more-btn[aria-expanded="true"] i { transform:rotate(180deg); }
 .project-body { padding:1.25rem 1.4rem 1.4rem; display:flex; flex-direction:column; flex:1; min-width:0; }
 .project-client { font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#60a5fa; margin-bottom:0.35rem; }
 .project-title { font-size:17px; font-weight:600; color:#f1f5f9; margin-bottom:0.75rem; line-height:1.35; }
@@ -736,24 +750,55 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
           <span class="exp-badge">Current</span>
         </div>
       </div>
-      <ul class="exp-bullets">
-        <li>Responsible for support of the production websites I helped build: investigated issues reported by clients and users, performed root cause analysis, applied corrective fixes, and resolved many in production</li>
-        <li>Built and integrated an AI chatbot into a company system through an LLM API, answering from client-supplied data, and documented the integration (Mar 2026)</li>
-        <li>Developed and maintained production web applications and dashboards for the Malaysian Takaful Association (MTA) and a state water utility, turning client needs into system improvements, from requirements and UAT to deployment and support</li>
-        <li>Events platform (co-developed): registration and ticketing with Chip payments, promo codes, MYR and USD pricing, queued PDF tickets, and QR check-in that blocks double scans; scheduled cancellation of stale registrations, database row locking to prevent overselling and promo-code over-use, and a fix for a payment webhook bug</li>
-        <li>Raised mobile PageSpeed from ~37 to ~69 (<strong>+86%</strong>) and tracked the events site in Google Search Console: <strong>average position 8.8</strong> and 7.3% CTR over 3 months</li>
-        <li>Co-developed the MTA corporate website, migrating a <strong>500+ post</strong> WordPress site to a Laravel CMS: a bilingual (English and Malay) public site with an admin for pages, news, banners, gallery and documents, role-based access, audit logs, and database backups</li>
-        <li>Co-developed PMO Hijrah27: role-based dashboards, an audit analytics dashboard, and real-time notifications with Laravel Reverb</li>
-        <li>Co-developed background processing for PMO Hijrah27: <strong>23 queued notification classes</strong> with retry and backoff for email rate limits, plus scheduled digest emails and cleanup tasks</li>
-        <li>PMO Hijrah27 also covers six-role access control (Spatie Permission), multi-level approval workflows with amendment requests, Excel/CSV/PDF reporting, an audit trail, a recycle bin with auto-purge, and backup management</li>
-        <li>Water utility portal: built an admin CMS and an analytics dashboard (visits, devices, trends) fed by a nightly job, with Excel/PDF exports, Telegram alerts, a Docker setup, and a Malay user guide</li>
-        <li>Wrote end-to-end tests for the water utility portal in Playwright (<strong>58 tests</strong>) and Selenium WebDriver (<strong>52 checks</strong>) to validate the site after changes, all passing on desktop and mobile</li>
-        <li>Wrote test scenarios and ran on-site UAT for the water utility portal with client staff: <strong>120 tasks</strong> across public and admin sites, all passing, results reported by section and device, and fixed the issues raised</li>
-        <li>LamanReels (company project, currently in staging): built an AI short-video platform that turns sellers' raw phone clips into several ready-to-post 1080×1920 videos in Malay, English and Manglish, with a queued pipeline of resumable uploads, Whisper transcription, Claude clip labelling, and live progress in the UI</li>
-        <li>LamanReels planning and rendering: Claude plans each video, and code rules validate every plan (order, length, banned words, repeated sentences) before it is accepted; ffmpeg and headless Chrome render word-by-word captions, transitions, sound effects and music</li>
-        <li>LamanReels business features: a credit system (reserve, capture, release, expiry), Stripe Checkout in test mode, and a super-admin area with an AI-spend cap and activity log; <strong>552 Pest tests (about 93% coverage)</strong>, Docker Compose and GitHub Actions CI, built with AI-assisted development (Claude Code), reviewing and testing the generated code</li>
-        <li>Secured applications with Laravel Sanctum, Google OAuth 2.0, reCAPTCHA v3, and role-based access; deployed on Cloudflare and Linux servers</li>
-      </ul>
+      <p class="exp-summary">Building and supporting production Laravel and React systems for the Malaysian Takaful Association (MTA) and a state water utility, from requirements and UAT to deployment and fixes after launch. <strong>5 websites live or deployed</strong>, <strong>3 face-to-face UAT sessions</strong> with clients, user manuals in English and Malay, and end-to-end tests in Playwright and Selenium.</p>
+      <div class="exp-groups">
+        <div class="exp-group">
+          <h4 class="exp-group-title">Support, delivery &amp; security</h4>
+          <ul class="exp-bullets">
+            <li>Responsible for support of the production websites I helped build: investigated issues reported by clients and users, performed root cause analysis, applied corrective fixes, and resolved many in production</li>
+            <li>Developed and maintained production web applications and dashboards for the Malaysian Takaful Association (MTA) and a state water utility, turning client needs into system improvements, from requirements and UAT to deployment and support</li>
+            <li>Secured applications with Laravel Sanctum, Google OAuth 2.0, reCAPTCHA v3, and role-based access; deployed on Cloudflare and Linux servers</li>
+          </ul>
+        </div>
+        <div class="exp-group">
+          <h4 class="exp-group-title">Events platform (MTA)</h4>
+          <ul class="exp-bullets">
+            <li>Events platform (co-developed): registration and ticketing with Chip payments, promo codes, MYR and USD pricing, queued PDF tickets, and QR check-in that blocks double scans; scheduled cancellation of stale registrations, database row locking to prevent overselling and promo-code over-use, and a fix for a payment webhook bug</li>
+            <li>Raised mobile PageSpeed from ~37 to ~69 (<strong>+86%</strong>) and tracked the events site in Google Search Console: <strong>average position 8.8</strong> and 7.3% CTR over 3 months</li>
+          </ul>
+        </div>
+        <div class="exp-group">
+          <h4 class="exp-group-title">MTA corporate website</h4>
+          <ul class="exp-bullets">
+            <li>Co-developed the MTA corporate website, migrating a <strong>500+ post</strong> WordPress site to a Laravel CMS: a bilingual (English and Malay) public site with an admin for pages, news, banners, gallery and documents, role-based access, audit logs, and database backups</li>
+          </ul>
+        </div>
+        <div class="exp-group">
+          <h4 class="exp-group-title">PMO Hijrah27</h4>
+          <ul class="exp-bullets">
+            <li>Co-developed PMO Hijrah27: role-based dashboards, an audit analytics dashboard, and real-time notifications with Laravel Reverb</li>
+            <li>Co-developed background processing for PMO Hijrah27: <strong>23 queued notification classes</strong> with retry and backoff for email rate limits, plus scheduled digest emails and cleanup tasks</li>
+            <li>PMO Hijrah27 also covers six-role access control (Spatie Permission), multi-level approval workflows with amendment requests, Excel/CSV/PDF reporting, an audit trail, a recycle bin with auto-purge, and backup management</li>
+          </ul>
+        </div>
+        <div class="exp-group">
+          <h4 class="exp-group-title">PAIP (state water utility)</h4>
+          <ul class="exp-bullets">
+            <li>Built the PAIP corporate website admin CMS and an analytics dashboard (visits, devices, trends) fed by a nightly job, with Excel/PDF exports, Telegram alerts, a Docker setup, and a Malay user guide</li>
+            <li>Wrote end-to-end tests for PAIP in Playwright (<strong>58 tests</strong>) and Selenium WebDriver (<strong>52 checks</strong>) to validate the site after changes, all passing on desktop and mobile</li>
+            <li>Wrote test scenarios and ran on-site UAT for PAIP with client staff: <strong>120 tasks</strong> across public and admin sites, all passing, results reported by section and device, and fixed the issues raised</li>
+          </ul>
+        </div>
+        <div class="exp-group">
+          <h4 class="exp-group-title">AI projects</h4>
+          <ul class="exp-bullets">
+            <li>Built and integrated an AI chatbot into a company system through an LLM API, answering from client-supplied data, and documented the integration (Mar 2026)</li>
+            <li>LamanReels (company project, currently in staging): built an AI short-video platform that turns sellers' raw phone clips into several ready-to-post 1080×1920 videos in Malay, English and Manglish, with a queued pipeline of resumable uploads, Whisper transcription, Claude clip labelling, and live progress in the UI</li>
+            <li>LamanReels planning and rendering: Claude plans each video, and code rules validate every plan (order, length, banned words, repeated sentences) before it is accepted; ffmpeg and headless Chrome render word-by-word captions, transitions, sound effects and music</li>
+            <li>LamanReels business features: a credit system (reserve, capture, release, expiry), Stripe Checkout in test mode, and a super-admin area with an AI-spend cap and activity log; <strong>552 Pest tests (about 93% coverage)</strong>, Docker Compose and GitHub Actions CI, built with AI-assisted development (Claude Code), reviewing and testing the generated code</li>
+          </ul>
+        </div>
+      </div>
       <div class="exp-stack">
         <span class="exp-tag">Laravel 12</span>
         <span class="exp-tag">React</span>
@@ -777,10 +822,11 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
 <section id="projects">
   <p class="section-label reveal">Work</p>
   <h2 class="section-title reveal reveal-delay-1">Selected projects</h2>
-  <p class="section-desc reveal reveal-delay-2">Platforms built for clients and for Laman Teknologi, in production and in staging.</p>
-  <div class="projects-grid">
+  <p class="section-desc reveal reveal-delay-2">Platforms built for clients and for Laman Teknologi. 8 projects: 5 live or deployed, 3 in staging or development.</p>
+  <div class="project-legend reveal reveal-delay-2" aria-label="Status legend"><span class="project-badge-inline badge-live">Live</span><span class="project-badge-inline badge-demo">Client demo</span><span class="project-badge-inline badge-staging">Staging / In development</span></div>
+  <div class="projects-grid" id="projects-grid">
 
-    <article class="project-card reveal">
+<article class="project-card reveal">
       <div class="project-media">
         <img src="assets/shot-events-public.webp" alt="Takaful4All events platform home page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
         <img src="assets/shot-events-event.webp" alt="Takaful4All event page with countdown, venue, pricing and registration" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
@@ -822,7 +868,7 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
       </div>
     </article>
 
-    <article class="project-card reveal reveal-delay-1">
+<article class="project-card reveal reveal-delay-1">
       <div class="project-media">
         <img src="assets/shot-hijrah27-dashboard.webp" alt="Hijrah27 PMO dashboard showing missions, initiatives, and program health" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
         <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
@@ -854,12 +900,12 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
       </div>
     </article>
 
-    <article class="project-card reveal reveal-delay-2">
+<article class="project-card reveal">
       <div class="project-media">
         <img src="assets/shot-paip-public.webp" alt="PAIP corporate website home page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
         <img src="assets/shot-paip-admin.webp" alt="PAIP admin portal dashboard" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
         <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
-        <span class="project-badge badge-live">Client Demo</span>
+        <span class="project-badge badge-demo">Client Demo</span>
         <div class="project-switch" role="group" aria-label="Screenshot view">
           <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Public</button>
           <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">Admin</button>
@@ -890,12 +936,12 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
       </div>
     </article>
 
-    <article class="project-card reveal reveal-delay-0">
+<article class="project-card reveal reveal-delay-1">
       <div class="project-media">
         <img src="assets/shot-portal-public.webp" alt="Takaful4All corporate portal home page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
         <img src="assets/shot-portal-cms.webp" alt="Takaful4All CMS administration dashboard" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
         <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
-        <span class="project-badge badge-live">Client Demo</span>
+        <span class="project-badge badge-demo">Client Demo</span>
         <div class="project-switch" role="group" aria-label="Screenshot view">
           <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Public</button>
           <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">CMS Admin</button>
@@ -925,7 +971,7 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
       </div>
     </article>
 
-    <article class="project-card reveal reveal-delay-1">
+<article class="project-card reveal project-extra">
       <div class="project-media">
         <img src="assets/shot-chatbot-public.webp" alt="Laman Chatbot landing page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
         <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
@@ -953,7 +999,40 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
       </div>
     </article>
 
-    <article class="project-card reveal reveal-delay-2">
+<article class="project-card reveal project-extra reveal-delay-1">
+      <div class="project-media">
+        <img src="assets/shot-ohhsem-public.webp" alt="Yayasan Ohhsem home page" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
+        <img src="assets/shot-ohhsem-admin.webp" alt="Yayasan Ohhsem volunteer management with approval status and CSV export" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
+        <button type="button" class="project-zoom" aria-label="View full screenshot"></button>
+        <span class="project-badge badge-staging">Staging</span>
+        <div class="project-switch" role="group" aria-label="Screenshot view">
+          <button type="button" class="project-switch-btn active" data-view="0" aria-pressed="true">Public</button>
+          <button type="button" class="project-switch-btn" data-view="1" aria-pressed="false">Admin</button>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-client">Laman Teknologi Sdn Bhd</div>
+        <h3 class="project-title">Yayasan Ohhsem – NGO Website &amp; CMS</h3>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel 12</span>
+          <span class="stack-tag">React 18</span>
+          <span class="stack-tag">Inertia.js</span>
+          <span class="stack-tag">Tailwind CSS</span>
+          <span class="stack-tag">MySQL</span>
+        </div>
+        <p class="project-desc">Bahasa Malaysia website and admin system for a Malaysian NGO focused on volunteering and community programmes.</p>
+        <ul class="project-bullets">
+          <li>Public pages for news, programmes, volunteer registration and enquiries</li>
+          <li>Role-based admin panel (admin and moderator) for content and volunteers</li>
+          <li>Draft/publish news, volunteer approval and attendance tracking, CSV export</li>
+        </ul>
+        <div class="project-footer">
+          <span class="project-note"><i class="ti ti-building" aria-hidden="true"></i> Company project · currently in staging · screenshots show dummy data</span>
+        </div>
+      </div>
+    </article>
+
+<article class="project-card reveal project-extra">
       <div class="project-media">
         <img src="assets/shot-lamanreels-public.webp" alt="LamanReels landing page: one shoot, dozens of sales videos" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
         <img src="assets/shot-lamanreels-admin.webp" alt="LamanReels super-admin overview dashboard" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
@@ -991,7 +1070,7 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
       </div>
     </article>
 
-    <article class="project-card reveal">
+<article class="project-card reveal project-extra reveal-delay-1">
       <div class="project-media">
         <img src="assets/shot-mhit-dashboard.webp" alt="MHIT dashboard with programme progress and record counts" class="project-img active" data-view="0" width="1400" height="660" loading="lazy" decoding="async">
         <img src="assets/shot-mhit-board.webp" alt="MHIT Kanban board of project records grouped by status" class="project-img" data-view="1" width="1400" height="660" loading="lazy" decoding="async">
@@ -1034,6 +1113,8 @@ a:focus-visible, button:focus-visible { outline:2px solid #a78bfa; outline-offse
     </article>
 
   </div>
+  <div class="projects-more-wrap"><button type="button" class="projects-more-btn" id="projects-more-btn" aria-expanded="false" aria-controls="projects-grid"><span class="pm-label">Show 4 more projects</span> <i class="ti ti-chevron-down" aria-hidden="true"></i></button></div>
+
 </section>
 
 <section id="certifications">
@@ -1156,6 +1237,19 @@ if ('IntersectionObserver' in window) {
 } else {
   reveals.forEach(el => el.classList.add('visible'));
 }
+
+/* Projects: show more / less */
+(function(){
+  const g=document.getElementById("projects-grid"), b=document.getElementById("projects-more-btn");
+  if(!g||!b)return;
+  const n=g.querySelectorAll(".project-extra").length, lab=b.querySelector(".pm-label");
+  b.addEventListener("click",()=>{
+    const open=g.classList.toggle("expanded");
+    b.setAttribute("aria-expanded",open);
+    lab.textContent=open?"Show fewer projects":"Show "+n+" more projects";
+    if(open)g.querySelectorAll(".project-extra").forEach(el=>el.classList.add("visible"));
+  });
+})();
 
 /* About stats: count up once when visible */
 const aboutNums = document.querySelectorAll('.about-stats .stat-num');
